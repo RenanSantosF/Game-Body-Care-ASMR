@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Lilita"; src: url("../../../assets/fonts/LilitaOne-Regular.ttf"); }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow: hidden; font-family: Lilita, sans-serif; }
+.c { position: relative; overflow: hidden; background: radial-gradient(circle at 50% 30%, #ffa6d6 0%, #c07ef0 55%, #7d5cf2 100%); }
+.s { paint-order: stroke fill; -webkit-text-stroke: var(--sw, 14px) var(--sc, #3a1550); color: #fff; }
+.t { text-align: center; line-height: .98; }
+.y { color: #ffe14d; } .g { color: #b9ff3a; }
+.pic { position: absolute; border: 10px solid #fff; border-radius: 34px; overflow: hidden; box-shadow: 0 14px 30px rgba(40,10,70,.35); background: #f2b08a; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.num { position: absolute; left: 10px; top: 6px; font-size: 64px; --sw: 12px; }
+.tag { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 46px; --sw: 11px; }
+.btn { position: absolute; border-radius: 60px; background: linear-gradient(#6ee896, #33b860); box-shadow: 0 10px 0 #1f7a3e, 0 18px 30px rgba(0,0,0,.3); text-align: center; color: #fff; --sw: 12px; --sc: #1b6b33; }
+.logo { position: absolute; }
+.icon { position: absolute; border-radius: 22%; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.vs { position: absolute; font-size: 90px; --sw: 16px; }
+</style></head><body><div id="root"></div>
+<script>
+const P = (f) => `cenas/${f}.jpg`;
+const LOGO = "../../../assets/ui/logo.png", ICON = "../../../assets/ui/icon512.png";
+const pic = (f, x, y, w, h, extra = "") => `<div class="pic" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${`<img src="${P(f)}">`}${extra}</div>`;
+const bg = (f, x, y, w, h) => `<img src="${P(f)}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;object-fit:cover">`;
+const btn = (x, y, w, h, fs, txt = "JOGAR GRÁTIS") => `<div class="btn s" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;line-height:${h}px;font-size:${fs}px">${txt}</div>`;
+const txt = (html, x, y, w, fs, sw = 14, extra = "") => `<div class="t s" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;font-size:${fs}px;--sw:${sw}px;${extra}">${html}</div>`;
+const logo = (x, y, w) => `<img class="logo" src="${LOGO}" style="left:${x}px;top:${y}px;width:${w}px">`;
+const icon = (x, y, w) => `<img class="icon" src="${ICON}" style="left:${x}px;top:${y}px;width:${w}px;height:${w}px">`;
+const GRID = ["pus_verde", "carrapato", "verme", "furunculo"];
+const NAMES = ["PUS VERDE", "CARRAPATO", "VERME", "FURÚNCULO"];
+const cell = (i, x, y, w) => pic(GRID[i], x, y, w, w, `<div class="num s y">${i + 1}</div><div class="tag s">${NAMES[i]}</div>`);
+
+const L = {
+  // ---------- "Qual é o mais nojento?" ----------
+  nojento_1x1: [1200, 1200, () => txt('QUAL É O <span class="g">MAIS NOJENTO?</span>', 30, 28, 1140, 92, 18) +
+    cell(0, 135, 150, 450) + cell(1, 615, 150, 450) + cell(2, 135, 620, 450) + cell(3, 615, 620, 450) +
+    `<div style="position:absolute;left:0;right:0;top:1060px;height:140px;background:rgba(58,21,80,.0)"></div>` +
+    logo(60, 1085, 140) + btn(380, 1092, 440, 92, 56) ],
+  nojento_4x5: [1200, 1500, () => txt('QUAL É O<br><span class="g">MAIS NOJENTO?</span>', 30, 30, 1140, 110, 20) +
+    cell(0, 70, 290, 500) + cell(1, 630, 290, 500) + cell(2, 70, 830, 500) + cell(3, 630, 830, 500) +
+    logo(60, 1350, 170) + btn(560, 1360, 560, 110, 64) ],
+  nojento_191x1: [1200, 628, () => txt('QUAL É O <span class="g">MAIS NOJENTO?</span>', 20, 18, 1160, 76, 15) +
+    cell(0, 30, 120, 272) + cell(1, 322, 120, 272) + cell(2, 614, 120, 272) + cell(3, 906, 120, 272) +
+    btn(390, 505, 420, 88, 52) ],
+  // ---------- Antes e depois (barba) ----------
+  antes_depois_1x1: [1200, 1200, () => txt('DO NOJENTO<br><span class="y">AO BRILHANTE!</span>', 30, 30, 1140, 96, 18) +
+    pic("barba_antes", 60, 270, 520, 620, `<div class="tag s" style="font-size:64px;color:#ff8a8a">ANTES</div>`) +
+    pic("barba_depois", 620, 270, 520, 620, `<div class="tag s" style="font-size:64px;color:#7dffa8">DEPOIS</div>`) +
+    logo(70, 945, 240) + btn(440, 980, 680, 130, 76) ],
+  antes_depois_4x5: [1200, 1500, () => txt('DO NOJENTO<br><span class="y">AO BRILHANTE!</span>', 30, 40, 1140, 116, 20) +
+    pic("barba_antes", 60, 330, 520, 760, `<div class="tag s" style="font-size:70px;color:#ff8a8a">ANTES</div>`) +
+    pic("barba_depois", 620, 330, 520, 760, `<div class="tag s" style="font-size:70px;color:#7dffa8">DEPOIS</div>`) +
+    logo(80, 1150, 300) + btn(470, 1230, 660, 140, 80) ],
+  antes_depois_191x1: [1200, 628, () =>
+    pic("barba_antes", 30, 30, 330, 568, `<div class="tag s" style="font-size:54px;color:#ff8a8a">ANTES</div>`) +
+    pic("barba_depois", 380, 30, 330, 568, `<div class="tag s" style="font-size:54px;color:#7dffa8">DEPOIS</div>`) +
+    txt('DO NOJENTO<br><span class="y">AO BRILHANTE!</span>', 725, 40, 460, 58, 12) +
+    logo(850, 200, 210) + btn(760, 500, 390, 90, 52) ],
+  // ---------- Desafio: "Você aguenta?" ----------
+  aguenta_1x1: [1200, 1200, () => bg("pus_verde", 0, 0, 1200, 1200) +
+    `<div style="position:absolute;inset:0;background:linear-gradient(rgba(60,20,90,.55),rgba(60,20,90,0) 30%,rgba(60,20,90,0) 62%,rgba(60,20,90,.75))"></div>` +
+    txt('VOCÊ <span class="g">AGUENTA</span><br>ESPREMER?', 30, 40, 1140, 120, 22) +
+    logo(60, 900, 300) + btn(450, 1000, 690, 140, 84) ],
+  aguenta_4x5: [1200, 1500, () => bg("pus_verde", -150, 0, 1500, 1500) +
+    `<div style="position:absolute;inset:0;background:linear-gradient(rgba(60,20,90,.65),rgba(60,20,90,0) 28%,rgba(60,20,90,0) 64%,rgba(60,20,90,.8))"></div>` +
+    txt('VOCÊ <span class="g">AGUENTA</span><br>ESPREMER?', 30, 50, 1140, 130, 24) +
+    logo(60, 1160, 330) + btn(460, 1250, 680, 150, 86) ],
+  aguenta_191x1: [1200, 628, () => bg("pus_verde", 560, -36, 700, 700) +
+    `<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 100%)"></div>` +
+    txt('VOCÊ<br><span class="g">AGUENTA</span><br>ESPREMER?', 20, 30, 560, 96, 18) +
+    btn(60, 470, 440, 100, 58) ],
+};
+window.render = (k) => {
+  const [w, h, f] = L[k];
+  document.body.style.width = w + "px"; document.body.style.height = h + "px";
+  document.getElementById("root").innerHTML = `<div class="c" style="width:${w}px;height:${h}px">${f()}</div>`;
+  return Promise.all([...document.images].map((i) => i.complete ? 1 : new Promise((r) => (i.onload = i.onerror = r)))).then(() => [w, h]);
+};
+window.KEYS = Object.keys(L);
+</script></body></html>
