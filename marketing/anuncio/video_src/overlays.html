@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Lilita"; src: url("../../../assets/fonts/LilitaOne-Regular.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: Lilita, sans-serif; }
+#root { position: absolute; inset: 0; }
+.stroke { paint-order: stroke fill; -webkit-text-stroke: var(--sw, 18px) var(--sc, #3a1550); }
+/* NOJÔMETRO */
+.banner { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(180deg, #5b2a86, #3d1a63); border-bottom: 8px solid #fff; border-radius: 0 0 56px 56px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.banner .lbl { position: absolute; left: 48px; top: 26px; font-size: 44px; color: #ffd1f0; letter-spacing: 3px; }
+.banner .lvl { position: absolute; right: 48px; top: 14px; font-size: 76px; color: #fff; --sw: 14px; }
+.banner .name { position: absolute; left: 48px; top: 78px; font-size: 92px; color: #ffe14d; --sw: 18px; white-space: nowrap; }
+.meter { position: absolute; left: 48px; right: 48px; top: 206px; height: 56px; display: flex; gap: 8px; }
+.meter div { flex: 1; border-radius: 12px; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.35); }
+.cap { position: absolute; left: 0; right: 0; text-align: center; font-size: 118px; line-height: 1.02; color: #fff; --sw: 26px; transform: rotate(-4deg); }
+.hook { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 132px; line-height: 1.0; color: #fff; --sw: 28px; }
+.hook b { color: #b9ff3a; font-weight: normal; display: block; font-size: 150px; }
+/* tela final */
+.end { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, #ff9fd0 0%, #b77cf0 55%, #7b5cf0 100%); }
+.end img.logo { position: absolute; left: 50%; top: 170px; width: 760px; transform: translateX(-50%); }
+.end .sub { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-size: 82px; color: #fff; --sw: 18px; }
+.end .list { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font-size: 56px; color: #fff4a8; --sw: 12px; line-height: 1.25; }
+.end img.icon { position: absolute; left: 50%; top: 1210px; width: 200px; height: 200px; border-radius: 44px; transform: translateX(-50%); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+.end .btn { position: absolute; left: 50%; top: 1480px; width: 760px; height: 190px; margin-left: -380px; border-radius: 70px; background: linear-gradient(#6ee896, #33b860); box-shadow: 0 14px 0 #1f7a3e, 0 24px 40px rgba(0,0,0,.35); text-align: center; line-height: 190px; font-size: 104px; color: #fff; --sw: 18px; --sc: #1b6b33; }
+.end .free { position: absolute; left: 0; right: 0; top: 1720px; text-align: center; font-size: 54px; color: #fff; --sw: 12px; }
+</style></head>
+<body><div id="root"></div>
+<script>
+const COLORS = ["#7dff6a","#a4ff57","#c9ff47","#e8fb3c","#fff03a","#ffd93a","#ffbe3a","#ffa03a","#ff803a","#ff5f3a","#ff3d3d","#ff1f5a"];
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+window.show = function (o) {
+  const r = document.getElementById("root");
+  if (o.kind === "banner") {
+    let cells = "";
+    for (let i = 0; i < o.total; i++) cells += `<div style="${i < o.level ? `background:${COLORS[Math.round(i * 11 / (o.total - 1))]};border-color:#fff` : ""}"></div>`;
+    r.innerHTML = `<div class="banner"><div class="lbl">NOJÔMETRO</div>
+      <div class="lvl stroke">${o.lvlText || "NÍVEL " + o.level}</div>
+      <div class="name stroke">${esc(o.name)}</div><div class="meter">${cells}</div></div>`;
+  } else if (o.kind === "cap") {
+    r.innerHTML = `<div class="cap stroke" style="top:${o.y}px;color:${o.color || "#fff"};transform:rotate(${o.rot ?? -4}deg)">${o.html}</div>`;
+  } else if (o.kind === "hook") {
+    r.innerHTML = `<div class="hook stroke">${o.html}</div>`;
+  } else if (o.kind === "end") {
+    const t = o.t, k = Math.min(1, t / 0.45), back = 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
+    const pulse = 1 + 0.05 * Math.sin(t * 9), tap = o.tap ? Math.max(0, 1 - Math.abs(t - o.tap) / 0.15) : 0;
+    const a = (d) => Math.max(0, Math.min(1, (t - d) / 0.25));
+    r.innerHTML = `<div class="end">
+      <img class="logo" src="../../../assets/ui/logo.png" style="transform:translateX(-50%) scale(${back})">
+      <div class="sub stroke" style="opacity:${a(0.3)}">Do nojento ao brilhante!</div>
+      <div class="list stroke" style="opacity:${a(0.5)}">Pus, vermes, piolhos, unhas,<br>farpas, calos e muito mais</div>
+      <img class="icon" src="../../../assets/ui/icon512.png" style="opacity:${a(0.6)}">
+      <div class="btn stroke" style="opacity:${a(0.8)};transform:scale(${(pulse - tap * 0.08)})">JOGAR AGORA</div>
+      <div class="free stroke" style="opacity:${a(1.0)}">Grátis no Google Play</div></div>`;
+  }
+  return Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(res => i.onload = res)));
+};
+</script></body></html>
